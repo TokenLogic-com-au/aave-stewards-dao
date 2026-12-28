@@ -57,7 +57,9 @@ contract ConstructorTest is Test {
 
     assertEq(_steward.owner(), owner, "owner should be set to constructor argument");
     assertEq(_steward.guardian(), guardian, "guardian should be set to constructor argument");
-    assertEq(_steward.L2_STANDARD_BRIDGE(), 0x4200000000000000000000000000000000000010, "L2 standard bridge address mismatch");
+    assertEq(
+      _steward.L2_STANDARD_BRIDGE(), 0x4200000000000000000000000000000000000010, "L2 standard bridge address mismatch"
+    );
     assertEq(_steward.MIN_GAS_LIMIT(), 250_000, "min gas limit mismatch");
   }
 }
@@ -156,7 +158,11 @@ contract BridgeTest is BaseEthERC20BridgeStewardTest {
     steward.bridge(L2_TOKEN, amount);
 
     assertEq(IERC20(L2_TOKEN).balanceOf(address(steward)), 0, "steward should hold no tokens after bridging");
-    assertEq(IERC20(L2_TOKEN).allowance(address(steward), steward.L2_STANDARD_BRIDGE()), 0, "bridge allowance should be reset to zero");
+    assertEq(
+      IERC20(L2_TOKEN).allowance(address(steward), steward.L2_STANDARD_BRIDGE()),
+      0,
+      "bridge allowance should be reset to zero"
+    );
   }
 
   function test_revertsIf_invalidCaller() public {
@@ -213,7 +219,11 @@ contract RescueTokenTest is BaseEthERC20BridgeStewardTest {
       initialCollectorBalance + rescueAmount,
       "collector should receive the rescued tokens"
     );
-    assertEq(IERC20(AaveV3BaseAssets.WETH_UNDERLYING).balanceOf(address(steward)), 0, "steward should hold no tokens after rescue");
+    assertEq(
+      IERC20(AaveV3BaseAssets.WETH_UNDERLYING).balanceOf(address(steward)),
+      0,
+      "steward should hold no tokens after rescue"
+    );
   }
 
   function test_revertsIf_invalidCaller() public {
@@ -241,7 +251,11 @@ contract RescueEthTest is BaseEthERC20BridgeStewardTest {
     steward.rescueEth();
 
     assertEq(address(steward).balance, 0, "steward should hold no ETH after rescue");
-    assertEq(address(AaveV3Base.COLLECTOR).balance, initialCollectorBalance + rescueAmount, "collector should receive the rescued ETH");
+    assertEq(
+      address(AaveV3Base.COLLECTOR).balance,
+      initialCollectorBalance + rescueAmount,
+      "collector should receive the rescued ETH"
+    );
   }
 
   function test_revertsIf_invalidCaller() public {
